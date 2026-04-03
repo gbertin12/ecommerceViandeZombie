@@ -14,9 +14,9 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug } = params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Produit introuvable — H.S. Jerky" };
   return {
@@ -25,16 +25,16 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductPage({
+export default function ProductPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 }) {
-  const { slug } = await params;
+  const { slug } = params;
   const product = getProductBySlug(slug);
 
-  // 404 brutaliste si slug inconnu
+  // 404 brutaliste si slug inconnu — notFound() lève une exception Next.js
   if (!product) notFound();
 
-  return <ProductDetailClient product={product} />;
+  return <ProductDetailClient product={product!} />;
 }
