@@ -1,86 +1,9 @@
 import Link from "next/link";
 import BrutalistButton from "@/components/ui/BrutalistButton";
 
-// Sticker SVG décoratif inline — aucune image externe
-function Sticker({
-  text,
-  rotate,
-  top,
-  left,
-  right,
-  bottom,
-  variant = "red",
-}: {
-  text: string;
-  rotate: number;
-  top?: string;
-  left?: string;
-  right?: string;
-  bottom?: string;
-  variant?: "red" | "yellow" | "dark";
-}) {
-  const bg = { red: "#c41818", yellow: "#e8a012", dark: "#0a0a0a" }[variant];
-  const color = variant === "yellow" ? "#0a0a0a" : "#f2ede6";
-
-  return (
-    <div
-      className="absolute hidden lg:flex items-center justify-center px-3 py-1.5 border-4 border-[#0a0a0a] shadow-[4px_4px_0_#0a0a0a] z-10 pointer-events-none select-none"
-      style={{
-        transform: `rotate(${rotate}deg)`,
-        top,
-        left,
-        right,
-        bottom,
-        background: bg,
-      }}
-      aria-hidden="true"
-    >
-      <span
-        className="font-mono font-bold text-xs tracking-widest uppercase whitespace-nowrap"
-        style={{ color }}
-      >
-        {text}
-      </span>
-    </div>
-  );
-}
-
-// Forme géométrique décorative SVG
-function GeomShape({
-  className,
-  style,
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      className={`absolute hidden lg:block pointer-events-none select-none opacity-20 ${className}`}
-      style={style}
-      aria-hidden="true"
-    >
-      <rect x="4" y="4" width="72" height="72" fill="none" stroke="#0a0a0a" strokeWidth="4" />
-      <line x1="4" y1="4" x2="76" y2="76" stroke="#c41818" strokeWidth="3" />
-      <line x1="76" y1="4" x2="4" y2="76" stroke="#c41818" strokeWidth="3" />
-    </svg>
-  );
-}
-
 export default function HeroSection() {
   return (
     <section className="relative bg-[#f2ede6] border-b-4 border-[#0a0a0a] overflow-hidden min-h-[85vh] flex items-center">
-
-      {/* ── Stickers décoratifs (desktop uniquement) ── */}
-      <Sticker text="⚠ DANGER" rotate={-8} top="12%" left="3%" variant="red" />
-      <Sticker text="INTERDIT -18" rotate={14} top="18%" right="4%" variant="dark" />
-      <Sticker text="LOT N°666" rotate={-5} bottom="20%" left="5%" variant="yellow" />
-      <Sticker text="100% ÉTHIQUE* *LOL" rotate={10} bottom="25%" right="3%" variant="red" />
-      <Sticker text="NUTRISCORE A" rotate={-12} top="55%" right="6%" variant="yellow" />
-
-      {/* Formes géométriques décoratives */}
-      <GeomShape className="w-24 h-24" style={{ top: "8%", right: "14%" }} />
-      <GeomShape className="w-16 h-16" style={{ bottom: "12%", left: "12%" }} />
 
       {/* Ligne diagonale de fond */}
       <div

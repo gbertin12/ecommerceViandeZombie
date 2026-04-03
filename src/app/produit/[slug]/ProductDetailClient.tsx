@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShoppingCart, ArrowLeft, Package, ChefHat, Tag } from "lucide-react";
+import { ShoppingCart, ArrowLeft, Package, ChefHat, Tag, Clock, Flame } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import type { Product } from "@/types";
 import SachetVisual from "@/components/product/SachetVisual";
@@ -214,6 +214,119 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 </span>
               </div>
               <NutritionTable nutrition={product.nutrition} sachetWeight={80} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ══════════════════════════════════════════════════════════
+          ── SECTION DÉLI — pleine largeur, bien mise en avant ──
+          ══════════════════════════════════════════════════════════ */}
+      <div className="border-t-4 border-[#0a0a0a] bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-4 py-12">
+
+          {/* Label section */}
+          <div className="flex items-center gap-3 mb-8">
+            <div className="h-1 w-8 bg-[#c41818]" />
+            <span className="font-mono font-bold text-[#c41818] text-[10px] tracking-widest uppercase">
+              DÉLI SIGNATURE
+            </span>
+            <div className="h-1 flex-1 bg-[#1a1a1a]" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+            {/* Gauche — titre + description + meta */}
+            <div className="flex flex-col gap-6">
+              <div className="flex items-start gap-5">
+                <span
+                  className="text-6xl sm:text-7xl leading-none select-none"
+                  role="img"
+                  aria-label={product.deli.name}
+                >
+                  {product.deli.emoji}
+                </span>
+                <div className="flex flex-col gap-2">
+                  <h2 className="font-anton text-[#f2ede6] text-[clamp(1.8rem,5vw,3.5rem)] uppercase leading-none tracking-tight">
+                    {product.deli.name}
+                  </h2>
+                  <p className="font-mono text-[#666666] text-sm leading-relaxed">
+                    {product.deli.description}
+                  </p>
+                </div>
+              </div>
+
+              {/* Meta — temps + difficulté */}
+              <div className="flex gap-4">
+                <div className="flex items-center gap-2 border-4 border-[#1a1a1a] bg-[#1a1a1a] px-4 py-2">
+                  <Clock size={14} className="text-[#c41818]" strokeWidth={2.5} />
+                  <span className="font-mono font-bold text-[#f2ede6] text-xs tracking-widest uppercase">
+                    {product.deli.time}
+                  </span>
+                </div>
+                <div className={[
+                  "flex items-center gap-2 border-4 px-4 py-2",
+                  product.deli.difficulty === "EXPERT"
+                    ? "border-[#c41818] bg-[#c41818]"
+                    : product.deli.difficulty === "INTERMÉDIAIRE"
+                    ? "border-[#e8a012] bg-[#e8a012]"
+                    : "border-[#1a1a1a] bg-[#1a1a1a]",
+                ].join(" ")}>
+                  <Flame size={14} className={
+                    product.deli.difficulty === "EXPERT" || product.deli.difficulty === "INTERMÉDIAIRE"
+                      ? "text-[#0a0a0a]"
+                      : "text-[#c41818]"
+                  } strokeWidth={2.5} />
+                  <span className={[
+                    "font-mono font-bold text-xs tracking-widest uppercase",
+                    product.deli.difficulty === "EXPERT" || product.deli.difficulty === "INTERMÉDIAIRE"
+                      ? "text-[#0a0a0a]"
+                      : "text-[#f2ede6]",
+                  ].join(" ")}>
+                    {product.deli.difficulty}
+                  </span>
+                </div>
+              </div>
+
+              {/* Rappel produit */}
+              <div className="border-4 border-[#1a1a1a] p-4 flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#c41818] border-4 border-[#c41818] flex items-center justify-center shrink-0">
+                  <ChefHat size={18} className="text-[#f2ede6]" strokeWidth={2.5} />
+                </div>
+                <div>
+                  <p className="font-mono text-[#666666] text-[9px] tracking-widest uppercase">
+                    Ingrédient principal
+                  </p>
+                  <p className="font-mono font-bold text-[#f2ede6] text-sm tracking-wide">
+                    {product.name} — {product.weight}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Droite — étapes numérotées */}
+            <div className="flex flex-col gap-0 border-4 border-[#1a1a1a] overflow-hidden">
+              <div className="bg-[#1a1a1a] border-b-4 border-[#c41818] px-5 py-3">
+                <span className="font-mono font-bold text-[#f2ede6] text-[10px] tracking-widest uppercase">
+                  INSTRUCTIONS
+                </span>
+              </div>
+              {product.deli.steps.map((step, i) => (
+                <div
+                  key={i}
+                  className={[
+                    "flex items-start gap-4 px-5 py-4 border-b-2 border-[#1a1a1a] last:border-b-0",
+                    i % 2 === 0 ? "bg-[#111111]" : "bg-[#0d0d0d]",
+                  ].join(" ")}
+                >
+                  <span className="font-anton text-[#c41818] text-2xl leading-none shrink-0 w-6 text-center">
+                    {i + 1}
+                  </span>
+                  <p className="font-mono text-[#999999] text-xs leading-relaxed pt-1">
+                    {step}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

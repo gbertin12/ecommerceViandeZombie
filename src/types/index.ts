@@ -37,6 +37,15 @@ export interface Product {
   badge?: string;
   /** Ingrédients listés */
   ingredients: string[];
+  /** Déli signature — recette mise en avant sur la fiche produit */
+  deli: {
+    name: string;
+    emoji: string;
+    description: string;
+    steps: string[];
+    time: string;
+    difficulty: "FACILE" | "INTERMÉDIAIRE" | "EXPERT";
+  };
 }
 
 // ─── Cart ─────────────────────────────────────────────────────────────────────

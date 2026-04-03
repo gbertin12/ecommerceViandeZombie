@@ -31,6 +31,19 @@ export const products: Product[] = [
       "Ail en poudre",
       "Oignon en poudre",
     ],
+    deli: {
+      name: "Le Tartare du Condamné",
+      emoji: "🥩",
+      description: "Le Classique émietté à la main sur toast de seigle grillé. Simple. Direct. Sans appel.",
+      steps: [
+        "Griller 2 tranches de pain de seigle à la poêle sèche jusqu'à coloration brute.",
+        "Émietter grossièrement Le Classique en morceaux irréguliers.",
+        "Déposer quelques câpres, lamelles d'oignon rouge cru et une pointe de moutarde de Dijon.",
+        "Finir d'un filet d'huile d'olive et fleur de sel. Servir immédiatement.",
+      ],
+      time: "5 MIN",
+      difficulty: "FACILE",
+    },
   },
   {
     id: 2,
@@ -61,6 +74,19 @@ export const products: Product[] = [
       "Vinaigre de cidre",
       "Ail",
     ],
+    deli: {
+      name: "Le Ramen du Châtiment",
+      emoji: "🍜",
+      description: "Bouillon miso fumé, œuf mollet, L'Épicé en lamelles. Une sentence en trois actes.",
+      steps: [
+        "Porter 400ml de bouillon de poulet à ébullition. Dissoudre 1 c.s. de miso blanc.",
+        "Cuire des nouilles ramen 3 min. Faire un œuf mollet 6 min 30 en eau bouillante.",
+        "Verser le bouillon sur les nouilles. Disposer L'Épicé en fines lamelles en surface.",
+        "Couper l'œuf en deux, ajouter quelques gouttes d'huile de sésame et ciboulette ciselée.",
+      ],
+      time: "15 MIN",
+      difficulty: "INTERMÉDIAIRE",
+    },
   },
   {
     id: 3,
@@ -90,6 +116,19 @@ export const products: Product[] = [
       "Poivre blanc",
       "Romarin",
     ],
+    deli: {
+      name: "La Planche de l'Absolution",
+      emoji: "🧀",
+      description: "Plateau charcuterie-fromagerie pour absoudre vos convives. Le Fumé Miel en vedette.",
+      steps: [
+        "Disposer sur une planche en bois : brie coulant, comté 18 mois, noix de cajou grillées.",
+        "Ajouter une coupelle de miel de châtaignier et quelques raisins secs à l'Armagnac.",
+        "Déposer Le Fumé Miel en éventail au centre — il doit être visible en premier.",
+        "Servir avec des crackers au sésame et une poire en quartiers. Aucune explication nécessaire.",
+      ],
+      time: "10 MIN",
+      difficulty: "FACILE",
+    },
   },
   {
     id: 4,
@@ -120,6 +159,19 @@ export const products: Product[] = [
       "Sésame torréfié",
       "Huile de sésame",
     ],
+    deli: {
+      name: "L'Onigiri de la Honte",
+      emoji: "🍙",
+      description: "Triangle de riz vinaigré fourré au Teriyaki Tokyo. Emballage nori. Honte facultative.",
+      steps: [
+        "Cuire 200g de riz japonais. Assaisonner avec 2 c.s. de vinaigre de riz, 1 c.c. de sucre, sel.",
+        "Émietter finement le Teriyaki Tokyo. Mélanger avec une pointe de mayo et sésame torréfié.",
+        "Former un triangle de riz avec les mains mouillées. Creuser un puits, farcir, refermer.",
+        "Envelopper d'une bande de nori croustillant. Parsemer de graines de sésame. Servir froid.",
+      ],
+      time: "20 MIN",
+      difficulty: "INTERMÉDIAIRE",
+    },
   },
   {
     id: 5,
@@ -149,6 +201,19 @@ export const products: Product[] = [
       "Sel de guérande",
       "Sauce Worcestershire",
     ],
+    deli: {
+      name: "Le Carpaccio du Verdict",
+      emoji: "🫒",
+      description: "Fines lamelles de Poivre Noir sur lit de roquette. Trois poivres, un verdict sans appel.",
+      steps: [
+        "Disposer généreusement de la roquette sauvage sur une assiette plate froide.",
+        "Trancher finement le Poivre Noir Édition — couteau bien aiguisé, gestes assurés.",
+        "Draper les lamelles sur la roquette. Ajouter des copeaux de parmesan 24 mois.",
+        "Finir d'un filet d'huile d'olive extra-vierge, zeste de citron jaune et poivre concassé au mortier.",
+      ],
+      time: "8 MIN",
+      difficulty: "EXPERT",
+    },
   },
 ];
 
