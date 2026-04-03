@@ -31,6 +31,10 @@ export const products: Product[] = [
       "Ail en poudre",
       "Oignon en poudre",
     ],
+    images: [
+      "/images/le-classique-1.jpg",
+      "/images/le-classique-2.jpg",
+    ],
     provenance: {
       type: "Escort de luxe",
       detail: "Tendre par profession. Saveur acquise avec l'expérience.",

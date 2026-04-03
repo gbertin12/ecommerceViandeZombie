@@ -37,6 +37,8 @@ export interface Product {
   badge?: string;
   /** Ingrédients listés */
   ingredients: string[];
+  /** Photos produit (optionnel — chemin dans /public/images/) */
+  images?: string[];
   /** Provenance fictive — profil humoristique de la "source" */
   provenance: {
     type: string;       // ex: "Escort de luxe"

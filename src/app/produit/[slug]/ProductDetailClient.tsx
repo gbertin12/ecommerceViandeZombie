@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, ArrowLeft, Package, ChefHat, Tag, Clock, Flame } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -12,7 +13,9 @@ import BrutalistButton from "@/components/ui/BrutalistButton";
 
 export default function ProductDetailClient({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
+  const [activeImg, setActiveImg] = useState(0);
   const addItem = useCartStore((s) => s.addItem);
+  const hasImages = product.images && product.images.length > 0;
 
   const handleAddToCart = () => {
     addItem(product, quantity);
@@ -68,10 +71,59 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               </div>
             )}
 
-            {/* SVG Sachet */}
-            <div className="border-4 border-[#0a0a0a] bg-[#1a1a1a] p-6 shadow-[10px_10px_0_#0a0a0a]">
-              <SachetVisual product={product} />
-            </div>
+            {/* ── Galerie photos ou SVG sachet selon disponibilité ── */}
+            {hasImages && product.images ? (
+              <div className="flex flex-col gap-3">
+                {/* Image principale */}
+                <div className="border-4 border-[#0a0a0a] shadow-[10px_10px_0_#0a0a0a] overflow-hidden bg-[#0a0a0a] aspect-[4/3] relative">
+                  <Image
+                    src={product.images[activeImg]}
+                    alt={`${product.name} — photo ${activeImg + 1}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    priority
+                  />
+                  {/* Bandeau WARNING superposé */}
+                  <div className="absolute top-0 left-0 right-0 bg-[#c41818] border-b-4 border-[#0a0a0a] py-1.5 flex items-center justify-center gap-3">
+                    <span className="font-mono font-bold text-[#f2ede6] text-[10px] tracking-widest uppercase">
+                      ⚠ WARNING — CLASSIFIED JERKY™
+                    </span>
+                  </div>
+                </div>
+
+                {/* Miniatures */}
+                {product.images.length > 1 && (
+                  <div className="flex gap-3">
+                    {product.images.map((src, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setActiveImg(i)}
+                        className={[
+                          "relative w-24 h-24 border-4 overflow-hidden shrink-0",
+                          activeImg === i
+                            ? "border-[#c41818] shadow-[4px_4px_0_#c41818]"
+                            : "border-[#0a0a0a] shadow-[4px_4px_0_#0a0a0a] opacity-60 hover:opacity-100",
+                        ].join(" ")}
+                        aria-label={`Photo ${i + 1}`}
+                      >
+                        <Image
+                          src={src}
+                          alt={`${product.name} miniature ${i + 1}`}
+                          fill
+                          className="object-cover"
+                          sizes="96px"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="border-4 border-[#0a0a0a] bg-[#1a1a1a] p-6 shadow-[10px_10px_0_#0a0a0a]">
+                <SachetVisual product={product} />
+              </div>
+            )}
 
             {/* Section packaging */}
             <div className="border-4 border-[#0a0a0a] bg-[#f2ede6]">
