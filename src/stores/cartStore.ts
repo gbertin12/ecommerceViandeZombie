@@ -31,6 +31,7 @@ export const useCartStore = create<CartStore>()(
             price: product.price,
             quantity,
             weight: product.weight,
+            images: product.images,
           };
 
           return { items: [...state.items, newItem] };

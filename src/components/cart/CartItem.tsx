@@ -1,41 +1,52 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import QuantitySelector from "@/components/product/QuantitySelector";
+import { getProductBySlug } from "@/data/products";
 import type { CartItem as CartItemType } from "@/types";
 
 interface CartItemProps {
   item: CartItemType;
 }
 
-// Mini placeholder SVG — version compacte de la carte produit
-function MiniPlaceholder({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+function ProductMiniImage({ item }: { item: CartItemType }) {
+  const fallbackProduct = getProductBySlug(item.slug);
+  const images = item.images && item.images.length > 0 ? item.images : fallbackProduct?.images;
+  const hasImage = images && images.length > 0;
 
-  return (
-    <div className="relative w-20 h-20 shrink-0 bg-[#1a1a1a] border-4 border-[#0a0a0a] flex items-center justify-center overflow-hidden">
-      {/* Croix rouge de fond */}
-      <svg className="absolute inset-0 w-full h-full" aria-hidden="true">
-        <line x1="0" y1="0" x2="100%" y2="100%" stroke="#c41818" strokeWidth="1" opacity="0.4" />
-        <line x1="100%" y1="0" x2="0" y2="100%" stroke="#c41818" strokeWidth="1" opacity="0.4" />
-      </svg>
-      {/* Initiales */}
-      <span className="relative font-anton text-[#f2ede6] text-xl opacity-40 select-none">
-        {initials}
-      </span>
-      {/* Bandeau WARNING mini */}
-      <div className="absolute top-0 left-0 right-0 bg-[#c41818] py-0.5 flex items-center justify-center">
-        <span className="font-mono text-[#f2ede6] text-[7px] tracking-widest font-bold">
-          ⚠ WARNING
+  if (!hasImage) {
+    const initials = item.name
+      .split(" ")
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+
+    return (
+      <div className="relative w-20 h-20 shrink-0 bg-[#1a1a1a] border-4 border-[#0a0a0a] flex items-center justify-center overflow-hidden">
+        <svg className="absolute inset-0 w-full h-full" aria-hidden="true">
+          <line x1="0" y1="0" x2="100%" y2="100%" stroke="#c41818" strokeWidth="1" opacity="0.4" />
+          <line x1="100%" y1="0" x2="0" y2="100%" stroke="#c41818" strokeWidth="1" opacity="0.4" />
+        </svg>
+        <span className="relative font-anton text-[#f2ede6] text-xl opacity-40 select-none">
+          {initials}
         </span>
       </div>
+    );
+  }
+
+  return (
+    <div className="relative w-20 h-20 shrink-0 border-4 border-[#0a0a0a] overflow-hidden bg-[#1a1a1a]">
+      <Image
+        src={images![0]}
+        alt={`${item.name} — miniature`}
+        fill
+        className="object-cover"
+        sizes="80px"
+      />
     </div>
   );
 }
@@ -62,7 +73,7 @@ export default function CartItem({ item }: CartItemProps) {
 
       {/* Mini visuel produit */}
       <Link href={`/produit/${item.slug}`} aria-label={`Voir la fiche de ${item.name}`}>
-        <MiniPlaceholder name={item.name} />
+        <ProductMiniImage item={item} />
       </Link>
 
       {/* Infos produit */}

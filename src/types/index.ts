@@ -66,6 +66,7 @@ export interface CartItem {
   price: number;
   quantity: number;
   weight: string;
+  images?: string[];
 }
 
 export interface CartStore {
