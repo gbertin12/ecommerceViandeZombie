@@ -7,7 +7,10 @@ import { useCartStore } from "@/stores/cartStore";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const totalItems = useCartStore((state) => state.getTotalItems());
+  // Sélecteur direct sur items → Zustand détecte le changement et re-render en temps réel
+  const totalItems = useCartStore((state) =>
+    state.items.reduce((sum, item) => sum + item.quantity, 0)
+  );
 
   const navLinks = [
     { href: "/catalogue", label: "CATALOGUE" },
