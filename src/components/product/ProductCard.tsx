@@ -1,14 +1,44 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingCart } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import type { Product } from "@/types";
 
-// Placeholder SVG brutaliste — aucune image externe
-function ProductImagePlaceholder({ name }: { name: string }) {
-  // Initiale(s) du produit pour le placeholder
-  const initials = name
+// Composant image — affiche l'image réelle ou placeholder SVG
+function ProductImage({ product }: { product: Product }) {
+  const hasImages = product.images && product.images.length > 0;
+
+  if (hasImages) {
+    // Afficher la première image du produit
+    return (
+      <div className="relative w-full aspect-square bg-[#1a1a1a] border-b-4 border-[#0a0a0a] overflow-hidden">
+        <Image
+          src={product.images![0]}
+          alt={`${product.name} — photo produit`}
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+        {/* Bandeau WARNING superposé */}
+        <div className="absolute top-0 left-0 right-0 bg-[#c41818] border-b-4 border-[#0a0a0a] py-1 flex items-center justify-center gap-3">
+          <span className="font-mono font-bold text-[#f2ede6] text-[9px] tracking-widest uppercase">
+            ⚠ WARNING ⚠
+          </span>
+        </div>
+        {/* Poids en bas à droite */}
+        <div className="absolute bottom-2 right-2 bg-[#0a0a0a] border-2 border-[#666666] px-2 py-0.5">
+          <span className="font-mono text-[#f2ede6] text-[9px] tracking-widest">
+            {product.weight.toUpperCase()}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // Placeholder SVG brutaliste — aucune image externe
+  const initials = product.name
     .split(" ")
     .map((w) => w[0])
     .slice(0, 2)
@@ -58,7 +88,7 @@ function ProductImagePlaceholder({ name }: { name: string }) {
       {/* Poids en bas à droite */}
       <div className="absolute bottom-2 right-2 bg-[#0a0a0a] border-2 border-[#666666] px-2 py-0.5">
         <span className="font-mono text-[#f2ede6] text-[9px] tracking-widest">
-          80G
+          {product.weight.toUpperCase()}
         </span>
       </div>
     </div>
@@ -88,9 +118,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       )}
 
-      {/* Image placeholder — cliquable vers la fiche produit */}
+      {/* Image — cliquable vers la fiche produit */}
       <Link href={`/produit/${product.slug}`} className="block" tabIndex={-1} aria-hidden="true">
-        <ProductImagePlaceholder name={product.name} />
+        <ProductImage product={product} />
       </Link>
 
       {/* Infos produit */}

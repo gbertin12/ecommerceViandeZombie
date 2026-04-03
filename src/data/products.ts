@@ -32,8 +32,8 @@ export const products: Product[] = [
       "Oignon en poudre",
     ],
     images: [
-      "/images/le-classique-1.jpg",
-      "/images/le-classique-2.jpg",
+      "/images/le-classique-1.png",
+      "/images/le-classique-2.png",
     ],
     provenance: {
       type: "Escort de luxe",
@@ -84,6 +84,10 @@ export const products: Product[] = [
       "Vinaigre de cidre",
       "Ail",
     ],
+    images: [
+      "/images/lepice-1.png",
+      "/images/lepice-2.png",
+    ],
     provenance: {
       type: "Dealer international",
       detail: "Milieu chaud, goût de brûlé. La rue, ça forge le caractère.",
@@ -131,6 +135,10 @@ export const products: Product[] = [
       "Sel",
       "Poivre blanc",
       "Romarin",
+    ],
+    images: [
+      "/images/miel-fume-1.png",
+      "/images/miel-fume-2.png",
     ],
     provenance: {
       type: "Politicien",
@@ -181,6 +189,10 @@ export const products: Product[] = [
       "Sésame torréfié",
       "Huile de sésame",
     ],
+    images: [
+      "/images/teriyaki-1.png",
+      "/images/teriyaki-2.png",
+    ],
     provenance: {
       type: "Yakuza repenti",
       detail: "Importé clandestinement. Zéro remords, umami maximal.",
@@ -228,6 +240,10 @@ export const products: Product[] = [
       "Poivre long de Java",
       "Sel de guérande",
       "Sauce Worcestershire",
+    ],
+    images: [
+      "/images/poivre-1.png",
+      "/images/poivre-2.png",
     ],
     provenance: {
       type: "Meurtrier en série",
