@@ -1,0 +1,40 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getProductBySlug, products } from "@/data/products";
+import ProductDetailClient from "./ProductDetailClient";
+
+// TODO: Remplacer par fetchProductBySlug(slug) depuis Supabase — voir lib/supabase.ts
+
+// Génère les routes statiques pour les 5 produits
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+// Métadonnées dynamiques par produit
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) return { title: "Produit introuvable — H.S. Jerky" };
+  return {
+    title: `${product.name} — H.S. Jerky`,
+    description: product.shortDescription,
+  };
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+
+  // 404 brutaliste si slug inconnu
+  if (!product) notFound();
+
+  return <ProductDetailClient product={product} />;
+}
