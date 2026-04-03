@@ -122,6 +122,36 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 {product.name}
               </h1>
 
+              {/* ── Provenance — bien mis en avant ── */}
+              <div className="border-4 border-[#0a0a0a] bg-[#0a0a0a] shadow-[6px_6px_0_#c41818]">
+                <div className="border-b-2 border-[#1a1a1a] px-4 py-1.5 flex items-center gap-2">
+                  <span className="font-mono text-[#c41818] text-[9px] tracking-widest uppercase font-bold">
+                    ⚠ ORIGINE CERTIFIÉE
+                  </span>
+                </div>
+                <div className="px-4 py-4 flex flex-col gap-3">
+                  <div className="flex items-baseline gap-3 flex-wrap">
+                    <span className="font-anton text-[#f2ede6] text-3xl uppercase leading-none">
+                      {product.provenance.type}
+                    </span>
+                    <span className="font-mono text-[#666666] text-[10px] tracking-widest uppercase">
+                      MILLÉSIME {product.provenance.annee}
+                    </span>
+                  </div>
+                  <p className="font-mono text-[#999999] text-xs leading-relaxed italic">
+                    &ldquo;{product.provenance.detail}&rdquo;
+                  </p>
+                  <div className="flex items-center gap-2 border-t-2 border-[#1a1a1a] pt-3">
+                    <span className="font-mono text-[#666666] text-[9px] tracking-widest uppercase">
+                      Région :
+                    </span>
+                    <span className="font-mono text-[#c41818] text-[10px] font-bold tracking-wide">
+                      {product.provenance.region}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               <p className="font-mono text-[#666666] text-sm leading-relaxed border-l-4 border-[#c41818] pl-4">
                 {product.longDescription}
               </p>

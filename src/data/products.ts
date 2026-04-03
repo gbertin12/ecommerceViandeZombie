@@ -31,6 +31,12 @@ export const products: Product[] = [
       "Ail en poudre",
       "Oignon en poudre",
     ],
+    provenance: {
+      type: "Escort de luxe",
+      detail: "Tendre par profession. Saveur acquise avec l'expérience.",
+      region: "8ème arrondissement, Paris",
+      annee: "2024",
+    },
     deli: {
       name: "Le Tartare du Condamné",
       emoji: "🥩",
@@ -74,6 +80,12 @@ export const products: Product[] = [
       "Vinaigre de cidre",
       "Ail",
     ],
+    provenance: {
+      type: "Dealer international",
+      detail: "Milieu chaud, goût de brûlé. La rue, ça forge le caractère.",
+      region: "Quartier Nord, Marseille",
+      annee: "2025",
+    },
     deli: {
       name: "Le Ramen du Châtiment",
       emoji: "🍜",
@@ -116,6 +128,12 @@ export const products: Product[] = [
       "Poivre blanc",
       "Romarin",
     ],
+    provenance: {
+      type: "Politicien",
+      detail: "Doux en surface, fumeux dans l'âme. Goût de promesse non tenue.",
+      region: "Assemblée Nationale, Paris",
+      annee: "2022",
+    },
     deli: {
       name: "La Planche de l'Absolution",
       emoji: "🧀",
@@ -159,6 +177,12 @@ export const products: Product[] = [
       "Sésame torréfié",
       "Huile de sésame",
     ],
+    provenance: {
+      type: "Yakuza repenti",
+      detail: "Importé clandestinement. Zéro remords, umami maximal.",
+      region: "Shinjuku, Tokyo",
+      annee: "2025",
+    },
     deli: {
       name: "L'Onigiri de la Honte",
       emoji: "🍙",
@@ -201,6 +225,12 @@ export const products: Product[] = [
       "Sel de guérande",
       "Sauce Worcestershire",
     ],
+    provenance: {
+      type: "Meurtrier en série",
+      detail: "Édition limitée pour raison évidente. Intense. Sans pitié.",
+      region: "Pénitencier de Fresnes",
+      annee: "2023",
+    },
     deli: {
       name: "Le Carpaccio du Verdict",
       emoji: "🫒",

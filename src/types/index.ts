@@ -37,6 +37,13 @@ export interface Product {
   badge?: string;
   /** Ingrédients listés */
   ingredients: string[];
+  /** Provenance fictive — profil humoristique de la "source" */
+  provenance: {
+    type: string;       // ex: "Escort de luxe"
+    detail: string;     // phrase courte cynique
+    region: string;     // origine géographique fictive
+    annee: string;      // "millésime"
+  };
   /** Déli signature — recette mise en avant sur la fiche produit */
   deli: {
     name: string;

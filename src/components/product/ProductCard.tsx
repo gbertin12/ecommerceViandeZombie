@@ -95,10 +95,15 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Infos produit */}
       <div className="flex flex-col gap-3 p-4 flex-1">
-        {/* Lot */}
-        <span className="font-mono text-[#666666] text-[10px] tracking-widest uppercase">
-          LOT {product.lot}
-        </span>
+        {/* Provenance — mis en avant */}
+        <div className="flex items-center gap-2 bg-[#0a0a0a] border-2 border-[#0a0a0a] px-2 py-1 -mx-1">
+          <span className="text-[#c41818] font-mono font-bold text-[9px] tracking-widest uppercase shrink-0">
+            ORIGINE :
+          </span>
+          <span className="font-mono font-bold text-[#f2ede6] text-[9px] tracking-widest uppercase truncate">
+            {product.provenance.type}
+          </span>
+        </div>
 
         {/* Nom */}
         <Link href={`/produit/${product.slug}`}>
@@ -112,9 +117,12 @@ export default function ProductCard({ product }: ProductCardProps) {
           {product.shortDescription}
         </p>
 
-        {/* Tags */}
+        {/* Lot + Tags */}
         <div className="flex flex-wrap gap-1">
-          {product.tags.slice(0, 2).map((tag) => (
+          <span className="font-mono text-[#666666] text-[9px] tracking-widest uppercase border-2 border-[#666666] px-1.5 py-0.5">
+            LOT {product.lot}
+          </span>
+          {product.tags.slice(0, 1).map((tag) => (
             <span
               key={tag}
               className="font-mono text-[#0a0a0a] text-[9px] tracking-widest uppercase border-2 border-[#0a0a0a] px-1.5 py-0.5"
