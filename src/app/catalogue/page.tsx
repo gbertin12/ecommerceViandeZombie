@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { products } from "@/data/products";
-import ProductGrid from "@/components/product/ProductGrid";
+import CatalogueClient from "@/components/product/CatalogueClient";
 
 // TODO: Remplacer par fetchProducts() depuis Supabase — voir lib/supabase.ts
 
@@ -53,31 +53,8 @@ export default function CataloguePage() {
         </div>
       </div>
 
-      {/* ── Barre de filtre fictive (UX décorative) ── */}
-      <div className="border-b-4 border-[#0a0a0a] bg-[#f2ede6] px-4 py-3">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[#0a0a0a] text-[10px] tracking-widest uppercase font-bold">
-            TRIER PAR :
-          </span>
-          {["POPULARITÉ", "PRIX ↑", "PRIX ↓", "NOUVEAUTÉS"].map((label) => (
-            <button
-              key={label}
-              className="font-mono text-[#666666] text-[10px] tracking-widest uppercase border-2 border-[#666666] px-3 py-1 hover:border-[#c41818] hover:text-[#c41818] first-of-type:border-[#0a0a0a] first-of-type:text-[#0a0a0a] first-of-type:bg-[#0a0a0a] first-of-type:text-[#f2ede6]"
-              aria-label={`Trier par ${label}`}
-            >
-              {label}
-            </button>
-          ))}
-          <span className="font-mono text-[#c41818] text-[10px] tracking-widest uppercase ml-auto hidden sm:inline">
-            {products.length} RÉSULTATS
-          </span>
-        </div>
-      </div>
-
-      {/* ── Grille produits ── */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <ProductGrid products={products} />
-      </div>
+      {/* ── Filtres et grille de produits ── */}
+      <CatalogueClient products={products} />
 
       {/* ── Pied de catalogue ── */}
       <div className="border-t-4 border-[#0a0a0a] bg-[#0a0a0a] px-4 py-8">

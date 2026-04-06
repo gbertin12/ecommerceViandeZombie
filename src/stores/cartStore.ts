@@ -9,10 +9,14 @@ export const useCartStore = create<CartStore>()(
       items: [],
 
       addItem: (product: Product, quantity = 1) => {
+        let wasExisting = false;
+
         set((state) => {
           const existing = state.items.find(
             (item) => item.productId === product.id
           );
+
+          wasExisting = !!existing;
 
           if (existing) {
             return {
@@ -37,8 +41,26 @@ export const useCartStore = create<CartStore>()(
           return { items: [...state.items, newItem] };
         });
 
-        toast(`✕ ${product.name} ajouté au panier`, {
-          description: `${quantity}x — ${product.price.toFixed(2)}€`,
+        // Notifications plus sympas et variées
+        const messages = {
+          new: [
+            `✕ ${product.name} a rejoint le panier`,
+            `⚠ ${product.name} — maintenant en sécurité`,
+            `💀 ${product.name} — c'est du sérieux`,
+          ],
+          existing: [
+            `✕ ${quantity}x ${product.name} (quantité augmentée)`,
+            `⚠ ${product.name} veut plus d'amis`,
+            `💀 Vous êtes fan, c'est évident`,
+          ],
+        };
+
+        const type = wasExisting ? "existing" : "new";
+        const message =
+          messages[type][Math.floor(Math.random() * messages[type].length)];
+
+        toast(message, {
+          description: `${quantity}x — ${(product.price * quantity).toFixed(2)}€`,
         });
       },
 

@@ -36,8 +36,8 @@ export const products: Product[] = [
       "/images/le-classique-2.png",
     ],
     provenance: {
-      type: "Escort de luxe",
-      detail: "Tendre par profession. Saveur acquise avec l'expérience.",
+      type: "Braqueur de banque retraité",
+      detail: "Muscle de pro. Saveur acquise en taule. Maintenant calme, mais tendre.",
       region: "8ème arrondissement, Paris",
       annee: "2024",
     },
@@ -141,7 +141,7 @@ export const products: Product[] = [
       "/images/miel-fume-2.png",
     ],
     provenance: {
-      type: "Politicien",
+      type: "Politicien véreux",
       detail: "Doux en surface, fumeux dans l'âme. Goût de promesse non tenue.",
       region: "Assemblée Nationale, Paris",
       annee: "2022",
@@ -194,7 +194,7 @@ export const products: Product[] = [
       "/images/teriyaki-2.png",
     ],
     provenance: {
-      type: "Yakuza repenti",
+      type: "Boss yakuza actif",
       detail: "Importé clandestinement. Zéro remords, umami maximal.",
       region: "Shinjuku, Tokyo",
       annee: "2025",
