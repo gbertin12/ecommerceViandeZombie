@@ -14,7 +14,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/catalogue", label: "CATALOGUE" },
-    { href: "/#valeurs", label: "À PROPOS" },
+    { href: "/a-propos", label: "À PROPOS" },
   ];
 
   return (
@@ -61,6 +61,16 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+
+          {/* ── Hiring Link (Attractif) ── */}
+          <li>
+            <Link
+              href="/hiring"
+              className="relative font-mono font-bold text-[10px] tracking-widest uppercase text-[#f2ede6] bg-[#c41818] border-3 border-[#c41818] px-4 py-2 hover:bg-[#f2ede6] hover:text-[#c41818] hover:shadow-lg transition-all animate-pulse"
+            >
+              💼 ON RECRUTE
+            </Link>
+          </li>
         </ul>
 
         {/* ── Panier + hamburger ── */}
@@ -122,6 +132,17 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
+
+            {/* ── Hiring Link Mobile ── */}
+            <li className="border-b-2 border-[#1a1a1a] bg-[#c41818]">
+              <Link
+                href="/hiring"
+                className="block font-mono font-bold text-[#0a0a0a] text-sm tracking-widest uppercase px-4 py-4 hover:bg-[#f2ede6]"
+                onClick={() => setMenuOpen(false)}
+              >
+                💼 ON RECRUTE
+              </Link>
+            </li>
             <li className="border-b-2 border-[#1a1a1a]">
               <Link
                 href="/panier"
